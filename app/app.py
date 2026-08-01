@@ -1,5 +1,5 @@
 from flask import Flask, jsonify
-from datetime import datetime
+from datetime import datetime, timezone
 
 app = Flask(__name__)
 
@@ -14,7 +14,7 @@ def home():
 
 @app.route("/health")
 def health():
-    return jsonify({"status": "healthy", "time": datetime.utcnow().isoformat()})
+    return jsonify({"status": "healthy", "time": datetime.now(timezone.utc).isoformat()})
 
 @app.route("/tasks")
 def get_tasks():
