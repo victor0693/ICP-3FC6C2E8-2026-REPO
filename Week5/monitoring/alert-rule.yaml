@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: task-tracker-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: task-tracker.rules
+      rules:
+        - alert: TaskTrackerPodDown
+          expr: kube_deployment_status_replicas_available{deployment="task-tracker-deployment"} < 2
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Task Tracker has fewer than 2 healthy replicas"
+            description: "Available replicas for task-tracker-deployment has been below 2 for over 2 minutes."
